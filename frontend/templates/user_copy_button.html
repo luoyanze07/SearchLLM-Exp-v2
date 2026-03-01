@@ -1,0 +1,64 @@
+<div id="user-copy-{msg_id}" style="display: flex; justify-content: flex-end; margin-top: 4px; align-items: center;">
+    <div style="position: relative;">
+        <button 
+            onclick="copyUserMessage_{msg_id}()" 
+            style="
+                background-color: #f0f2f6;
+                border: none;
+                border-radius: 4px;
+                padding: 2px 8px;
+                cursor: pointer;
+                font-size: 12px;
+                color: #333;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                transition: background-color 0.2s;
+            "
+            onmouseover="this.style.backgroundColor='#e0e2e6'"
+            onmouseout="this.style.backgroundColor='#f0f2f6'"
+        >
+            <span>📋</span> 复制
+        </button>
+        <span id="user-feedback-{msg_id}" style="
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            color: #4CAF50;
+            font-size: 12px;
+            display: none;
+            padding-right: 8px;
+        ">已复制!</span>
+    </div>
+</div>
+
+<script>
+(function() {{
+    let lastClickTime = 0;
+    const throttleDelay = 1000;
+    
+    function showFeedback_{msg_id}() {{
+        const feedback = document.getElementById('user-feedback-{msg_id}');
+        feedback.style.display = 'inline';
+        setTimeout(function() {{
+            feedback.style.display = 'none';
+        }}, 2000);
+    }}
+    
+    window.copyUserMessage_{msg_id} = function() {{
+        const now = Date.now();
+        if (now - lastClickTime < throttleDelay) return;
+        lastClickTime = now;
+        
+        const text = "{content_escaped}";
+        navigator.clipboard.writeText(text).then(function() {{
+            showFeedback_{msg_id}();
+        }}).catch(function(err) {{
+            console.error('复制失败:', err);
+            alert('复制失败，请手动复制');
+        }});
+    }};
+}})();
+</script>

@@ -1,0 +1,102 @@
+<div id="copy-buttons-{msg_id}" style="display: flex; justify-content: flex-end; margin-top: 12px; align-items: center;">
+    <div style="position: relative;">
+        <!-- 按钮组 -->
+        <div style="display: flex; gap: 8px;">
+            <button 
+                onclick="copyPlainText_{msg_id}()" 
+                style="
+                    background-color: #f0f2f6;
+                    border: none;
+                    border-radius: 6px;
+                    padding: 6px 12px;
+                    cursor: pointer;
+                    font-size: 13px;
+                    color: #333;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    transition: background-color 0.2s;
+                "
+                onmouseover="this.style.backgroundColor='#e0e2e6'"
+                onmouseout="this.style.backgroundColor='#f0f2f6'"
+            >
+                <span>📋</span> 复制纯文本
+            </button>
+            <button 
+                onclick="copyMarkdown_{msg_id}()" 
+                style="
+                    background-color: #f0f2f6;
+                    border: none;
+                    border-radius: 6px;
+                    padding: 6px 12px;
+                    cursor: pointer;
+                    font-size: 13px;
+                    color: #333;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    transition: background-color 0.2s;
+                "
+                onmouseover="this.style.backgroundColor='#e0e2e6'"
+                onmouseout="this.style.backgroundColor='#f0f2f6'"
+            >
+                <span>📄</span> 复制 Markdown
+            </button>
+        </div>
+        <!-- 反馈元素，绝对定位在按钮组左侧 -->
+        <span id="copy-feedback-{msg_id}" style="
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            color: #4CAF50;
+            font-size: 13px;
+            display: none;
+            padding-right: 8px;
+        ">已复制!</span>
+    </div>
+</div>
+
+<script>
+(function() {{
+    let lastClickTime = 0;
+    const throttleDelay = 1000;
+    
+    function showFeedback_{msg_id}() {{
+        const feedback = document.getElementById('copy-feedback-{msg_id}');
+        feedback.style.display = 'inline';
+        setTimeout(function() {{
+            feedback.style.display = 'none';
+        }}, 2000);
+    }}
+    
+    window.copyPlainText_{msg_id} = function() {{
+        const now = Date.now();
+        if (now - lastClickTime < throttleDelay) return;
+        lastClickTime = now;
+        
+        const text = "{plain_escaped}";
+        navigator.clipboard.writeText(text).then(function() {{
+            showFeedback_{msg_id}();
+        }}).catch(function(err) {{
+            console.error('复制失败:', err);
+            alert('复制失败，请手动复制');
+        }});
+    }};
+    
+    window.copyMarkdown_{msg_id} = function() {{
+        const now = Date.now();
+        if (now - lastClickTime < throttleDelay) return;
+        lastClickTime = now;
+        
+        const text = "{md_escaped}";
+        navigator.clipboard.writeText(text).then(function() {{
+            showFeedback_{msg_id}();
+        }}).catch(function(err) {{
+            console.error('复制失败:', err);
+            alert('复制失败，请手动复制');
+        }});
+    }};
+}})();
+</script>
