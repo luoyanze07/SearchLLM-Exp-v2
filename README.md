@@ -231,8 +231,7 @@ curl -X POST http://localhost:8000/search \
 
 ## 演示截图
 
-<!-- 可在此处添加演示截图 -->
-*待添加*
+![主界面](screenshots/main.jpeg)
 
 ## 贡献
 
